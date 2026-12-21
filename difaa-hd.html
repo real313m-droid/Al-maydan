@@ -294,5 +294,8 @@ fl.forEach(o=>{if(o.isLight)o.intensity=o.userData.b*(.8+Math.random()*.5);else 
 ren.render(scene,cam);requestAnimationFrame(loop)}
 build(area);init();requestAnimationFrame(loop);
 </script>
+ <script>
+(()=>{const url='https://raw.githubusercontent.com/real313m-droid/Al-maydan/main/shout.mp3.mp3';const aud=new Audio(url);aud.preload='auto';let unlocked=false;const unlock=()=>{if(unlocked)return;unlocked=true;aud.play().then(()=>{aud.pause();aud.currentTime=0;}).catch(()=>{});};['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,passive:true}));const obs=new MutationObserver(()=>{if(document.body.innerText.includes('دولة نحنا هون')){aud.currentTime=0;aud.play().catch(()=>{});}});obs.observe(document.body,{childList:true,subtree:true,characterData:true});})()</script>
+ 
 </body>
 </html>
