@@ -293,10 +293,6 @@ dl.position.set(S.cx+10,22,8);dl.target.position.set(S.cx,0,0);
 fl.forEach(o=>{if(o.isLight)o.intensity=o.userData.b*(.8+Math.random()*.5);else o.scale.set(1+Math.random()*.1,1+Math.random()*.25,1)});fw2.forEach((o,i)=>o.rotation.y=Math.sin(performance.now()/400+i)*.3);
 ren.render(scene,cam);requestAnimationFrame(loop)}
 build(area);init();requestAnimationFrame(loop);
-<script>
-(()=>{const a=new Audio('shout.mp3.mp3');a.volume=1;let t=0;const go=()=>{const n=Date.now();if(n-t<3000)return;t=n;a.currentTime=0;a.play().catch(()=>{});};addEventListener('pointerdown',()=>{a.play().then(()=>{a.pause();a.currentTime=0;}).catch(()=>{});},{once:true});new MutationObserver(()=>{if(document.body&&document.body.innerText.includes('دولة نحنا هون'))go();}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});})();
-</script>
- 
 </script>
 </body>
 </html>
